@@ -5,7 +5,7 @@
 --   w.click(LABEL)      a click with the mouse on the row that says LABEL
 --   w.power()           the whole mod switched off, or on again: the menu opened for it and shut after
 --   w.label(LABEL)      the text on the screen; for a row with a value "Name: value"
--- The tests that came with Vice Shift and Vice Wheelie name the rows of those menus: they are found where they are now
+-- The tests that came with ViceShift and ViceWheelie name the rows of those menus: they are found where they are now
 -- (WHERE: the way to one, NOW: what it is called).
 local WHERE = {
   ["Gearing >"] = {"Cars >", "Gear settings >"}, ["Braking >"] = {"Cars >", "Brakes and drift >"},
@@ -134,7 +134,7 @@ return function(w)
   function w.power()
     if not w.menuUp() then fake.press("F12") run(3) end
     w.go("Options >")
-    mouse("Vice Manual")
+    mouse("ViceManual")
     fake.press("F12")
     run(3)
   end

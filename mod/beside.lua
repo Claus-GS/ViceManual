@@ -1,15 +1,15 @@
--- Vice Manual beside the other Vice mods. Vice Shift, Vice Rally, Vice Wheelie, ViceDrag and Vice Drift Cam run in any
--- mix, Vice Manual with all that have no gears of their own, and all step aside for ViceUnleashed, which
+-- ViceManual beside the other Vice mods. ViceShift, ViceRally, ViceWheelie, ViceDrag and ViceDriftCam run in any
+-- mix, ViceManual with all that have no gears of their own, and all step aside for ViceUnleashed, which
 -- has everything they have. This file is the same in Shift, Rally, Manual and Wheelie. Who does what:
---   * one mod runs the gears and the key: Vice Shift, without it Vice Rally, without both Vice Manual. Vice Rally's own
---     gears rest beside Vice Shift (C.gearsRest); Vice Manual is nothing but gears, so it rests altogether. The one
+--   * one mod runs the gears and the key: ViceShift, without it ViceRally, without both ViceManual. ViceRally's own
+--     gears rest beside ViceShift (C.gearsRest); ViceManual is nothing but gears, so it rests altogether. The one
 --     that does it says so once a second ("vicemods:gears");
---   * one mod has the car's cameras: Vice Shift; or Vice Drift Cam, with Vice Rally's own at rest (C.camsRest); or
---     Vice Rally. ViceDrag says how far its launch is ("vicemods:drag"), and Vice Shift or Vice Rally places its
+--   * one mod has the car's cameras: ViceShift; or ViceDriftCam, with ViceRally's own at rest (C.camsRest); or
+--     ViceRally. ViceDrag says how far its launch is ("vicemods:drag"), and ViceShift or ViceRally places its
 --     wheelie camera when it has the cameras (else ViceDrag does);
---   * Vice Rally says when a stage is on ("vicerally:state"), and that it has just put the car somewhere else
+--   * ViceRally says when a stage is on ("vicerally:state"), and that it has just put the car somewhere else
 --     ("vicemods:placed"): the others then keep their menus, spawn point and quick button out of the stage;
---   * Vice Wheelie is asked whether its bike waits for the kick, so that the gears leave that engine alone;
+--   * ViceWheelie is asked whether its bike waits for the kick, so that the gears leave that engine alone;
 --   * of these mods' menus only one is open: the one opened last.
 -- Every word that has to last is said again and again, and is forgotten when it stops. The time without it is counted
 -- in frames that ran: in a pause nobody says anything.
@@ -43,16 +43,16 @@ end
 
 -- ---- which of them are running -------------------------------------------------------------------------------------
 
-local shift = false    -- (Vice Rally only) Vice Shift runs
+local shift = false    -- (ViceRally only) ViceShift runs
 local oldShift = false -- one before 1.8.0, which says nothing of itself but these words
-local wheelie = nil    -- Vice Wheelie's exports, while it runs
+local wheelie = nil    -- ViceWheelie's exports, while it runs
 local lookAt, looks = -1e9, 0
 local function rest(on)
-  if MANUAL and on then return full("Vice Shift") end
+  if MANUAL and on then return full("ViceShift") end
   if not RALLY or (C.gearsRest == true) == on then return end
   C.gearsRest = on
-  vh.log(TAG .. (on and ": Vice Shift is there: the gears, the key and the car's cameras are left to it" or
-    ": Vice Shift is gone: the gears, the key and the car's cameras are " .. TAG .. "'s own again"))
+  vh.log(TAG .. (on and ": ViceShift is there: the gears, the key and the car's cameras are left to it" or
+    ": ViceShift is gone: the gears, the key and the car's cameras are " .. TAG .. "'s own again"))
   if B.onRest then B.onRest(on) end
 end
 local function look()
@@ -67,7 +67,7 @@ local function look()
     if good and type(w) == "table" and type(w.state) == "function" then wheelie = w end
     -- (before 1.6.0 its menu stays open when another opens)
     local ok2, st = pcall(function() return wheelie.state() end)
-    C.staysOpen["vice-wheelie"] = ok2 and type(st) == "table" and st.version == nil and "Vice Wheelie" or nil
+    C.staysOpen["vice-wheelie"] = ok2 and type(st) == "table" and st.version == nil and "ViceWheelie" or nil
   end
   if looks <= 3 then pcall(vh.emit, "vicedriftcam:hello", {}) end  -- (it exports nothing: its plugin answers this)
   rest(shift or oldShift)
@@ -81,18 +81,18 @@ if RALLY or MANUAL then
       oldShift = true
       rest(true)
       if MANUAL then return end
-      vh.log(TAG .. ": this Vice Shift is older than 1.8.0 and knows nothing of " .. TAG .. ": its menu opens in a " ..
+      vh.log(TAG .. ": this ViceShift is older than 1.8.0 and knows nothing of " .. TAG .. ": its menu opens in a " ..
         "stage too, and the start lights can't wait for its key. Update it")
-      C.note("Update Vice Shift to 1.8.0 to use it with " .. TAG)
+      C.note("Update ViceShift to 1.8.0 to use it with " .. TAG)
     end)
   end
 end
 
--- ---- Vice Drift Cam ------------------------------------------------------------------------------------------------
+-- ---- ViceDriftCam ------------------------------------------------------------------------------------------------
 
--- It knows none of the others but Vice Shift and ViceUnleashed, for which it switches itself off ("other"). Its
+-- It knows none of the others but ViceShift and ViceUnleashed, for which it switches itself off ("other"). Its
 -- plugin answers a hello, and its menu is open while it keeps all of a menu's buttons from the game.
-local DRIFTCAM = "Vice Drift Cam"
+local DRIFTCAM = "ViceDriftCam"
 local MENU_BITS = C.bit("up") | C.bit("down") | C.bit("left") | C.bit("right") | C.bit("a") | C.bit("b")
 local camMenu
 vh.on("vicedriftcam:plugin", function(_, v)
@@ -102,7 +102,7 @@ vh.on("vicedriftcam:plugin", function(_, v)
   C.driftCam = on or nil
   if RALLY then
     C.camsRest = C.driftCam
-    vh.log(TAG .. (on and ": Vice Drift Cam is there: the car's cameras are left to it" or
+    vh.log(TAG .. (on and ": ViceDriftCam is there: the car's cameras are left to it" or
       ": the car's cameras are " .. TAG .. "'s own again"))
   end
   if B.onDriftCam then B.onDriftCam(on) end
@@ -122,14 +122,14 @@ vh.on("vicemods:gears", function(_, v)
   if type(v) ~= "table" or v.by == ME then return end
   hear("gears", v)
   if v.by == "vice-shift" then shift = true rest(true)
-  elseif MANUAL and v.by == "vice-rally" then full("Vice Rally") end
+  elseif MANUAL and v.by == "vice-rally" then full("ViceRally") end
 end)
 vh.on("vicemods:drag", function(_, v) hear("drag", v) end)
 if not RALLY then
   vh.on("vicerally:state", function(_, v)
     if type(v) ~= "table" then return end
     hear("stage", v)
-    -- (Vice Rally up to 0.6.1 says it only at a change: that one holds until the next)
+    -- (ViceRally up to 0.6.1 says it only at a change: that one holds until the next)
     heard.stage.stays = v.beat ~= true
   end)
   vh.on("vicemods:placed", function()
@@ -138,7 +138,7 @@ if not RALLY then
   end)
 end
 
--- The engine: a bike that Vice Wheelie holds off until it is kicked over, and with the gears at rest a car whose key
+-- The engine: a bike that ViceWheelie holds off until it is kicked over, and with the gears at rest a car whose key
 -- the mod that has them holds.
 local kick = false
 local ownKey, ownPlaced = C.keyWaiting, C.placed
@@ -183,7 +183,7 @@ function B.frame(now)
     C.menuMark("vice-drift-cam", false)
   end
   if not BIKES then B.others(now) end
-  -- a stage of Vice Rally's
+  -- a stage of ViceRally's
   if not RALLY then
     local s = says("stage")
     local state = s and s.state
@@ -196,7 +196,7 @@ end
 -- ... and for the mods with gears: what the bike and the launch are doing
 function B.others(now)
   if C.camsRest then cfg.drift_cam, cfg.cam_inside = false, false end  -- (kept in the store as they are)
-  -- Vice Wheelie, on two wheels only
+  -- ViceWheelie, on two wheels only
   if wheelie and C.onTwo() then
     if now - askedAt >= 100 then
       askedAt = now

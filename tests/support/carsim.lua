@@ -1,4 +1,4 @@
--- The stand-in world for Vice Manual' offline tests (tests/*.lua load it with dofile).
+-- The stand-in world for ViceManual' offline tests (tests/*.lua load it with dofile).
 --
 -- A small physics model stands in for the car: throttle times power, minus drag. Power below 1 is ignored, as in
 -- GTA VI. A stand-in for ViceManual.asi applies the speed cap the mod asks for one frame later, as the plugin does,
@@ -17,7 +17,7 @@
 
 dofile("tests/support/notes.lua")
 
--- (settings of Vice Shift's that this mod hasn't: the tests that came with it name them)
+-- (settings of ViceShift's that this mod hasn't: the tests that came with it name them)
 local GONE = {}
 for k in ([[drift_cam cam_inside drift_score spawn_point spawn_fix put_gun_away drift_cam_bikes pad_view key_view
   cam_reverse cam_follow_road]]):gmatch("%S+") do GONE[k] = true end

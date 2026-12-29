@@ -1,9 +1,9 @@
-# Vice Manual
+# ViceManual
 
 Manual gears for cars, motorbikes and quads in GTA VI story mode, and nothing else. No camera and no score: the game's own
 camera stays, or the one of another mod. You turn the key, hear the starter and shift for yourself.
 
-If you want the drift camera and the drift score with it, take Vice Shift instead. It has these gears too.
+If you want the drift camera and the drift score with it, take ViceShift instead. It has these gears too.
 
 ## Requirements
 
@@ -22,7 +22,7 @@ If you want the drift camera and the drift score with it, take Vice Shift instea
 Close the game first. With ViceHook's installer:
 
 ```
-install.bat -Mod path\to\ViceManual-1.0.0.zip
+install.bat -Mod path\to\ViceManual-1.0.1.zip
 ```
 
 By hand: copy `asi\ViceManual.asi` into the mods folder (the one with `ViceHook.dll`) and the `scripts\vice-manual` folder into that
@@ -47,15 +47,15 @@ The keys in `this type` have none until you give them one. Every button and key 
 
 ## With my other mods
 
-You can run Vice Manual next to the other Vice mods, in any mix. They work out between them who does what:
+You can run ViceManual next to the other Vice mods, in any mix. They work out between them who does what:
 
-- **Vice Shift** and **Vice Rally** have these gears built in, so Vice Manual rests beside them.
-- **Vice Drift Cam** goes well with it: its cameras, these gears.
-- **Vice Wheelie**: the bike waits for its kick, and the gears leave its engine alone.
+- **ViceShift** and **ViceRally** have these gears built in, so ViceManual rests beside them.
+- **ViceDriftCam** goes well with it: its cameras, these gears.
+- **ViceWheelie**: the bike waits for its kick, and the gears leave its engine alone.
 - **ViceDrag**: its launch works with the gears.
-- **ViceUnleashed** has everything in one mod. With it installed, Vice Manual does nothing and says so.
+- **ViceUnleashed** has everything in one mod. With it installed, ViceManual does nothing and says so.
 
-Only one of their menus is open at a time. If Vice Drift Cam's menu is open, close it before you open another.
+Only one of their menus is open at a time. If ViceDriftCam's menu is open, close it before you open another.
 
 ## If something's off
 
@@ -66,10 +66,10 @@ Only one of their menus is open at a time. If Vice Drift Cam's menu is open, clo
 | A car is taken for a bike, or the other way round | Put its name from `ViceHook.log` under `car_models` or `bike_models` in `config.lua`. |
 | The menu's key does nothing | Another window has the keyboard: click into the game. |
 
-If you report a problem, please add the `Vice Manual` lines from `ViceHook.log`, your runner, and the car or bike.
+If you report a problem, please add the `ViceManual` lines from `ViceHook.log`, your runner, and the car or bike.
 
 ## Credits and licence
 
 Made by Claus. Built on [ViceHook](https://github.com/0x000NULL/vicehook) by Ethan Aldrich. MIT, see `LICENSE`; third-party
-material is listed in `NOTICE.md`. Vice Manual is a fan-made mod, not made by, endorsed by or affiliated with Rockstar Games or
+material is listed in `NOTICE.md`. ViceManual is a fan-made mod, not made by, endorsed by or affiliated with Rockstar Games or
 Take-Two Interactive.

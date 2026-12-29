@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds Vice Manual from source and makes the release zip. Linux, WSL or MSYS2.
+# Builds ViceManual from source and makes the release zip. Linux, WSL or MSYS2.
 #
 #   scripts/build.sh            lint, test, build ViceManual.asi, make dist/ViceManual-<version>.zip
 #   scripts/build.sh --no-lint  without luacheck
@@ -31,7 +31,7 @@ grep -q "VERSION = \"$VERSION\"" mod/settings.lua || { echo "mod/settings.lua's 
 grep -q "#define MG_VERSION_MAJOR $MAJ$" plugin/version.h && grep -q "#define MG_VERSION_MINOR $MIN$" plugin/version.h &&
   grep -q "#define MG_VERSION_PATCH $PAT$" plugin/version.h || { echo "plugin/version.h isn't $VERSION" >&2; exit 1; }
 grep -q "^## $VERSION" CHANGELOG.md || { echo "CHANGELOG.md has no '## $VERSION' section" >&2; exit 1; }
-echo "== Vice Manual $VERSION"
+echo "== ViceManual $VERSION"
 
 # ---- lint and test
 if [ "$LINT" = 1 ]; then
@@ -65,7 +65,7 @@ rm -rf "$STAGE" && mkdir -p "$STAGE/asi" "$STAGE/scripts/vice-manual"
 cat > "$STAGE/vicemod.json" <<JSON
 {
   "id": "vice-manual",
-  "name": "Vice Manual",
+  "name": "ViceManual",
   "version": "$VERSION",
   "author": "Claus",
   "game_build": "1.0.2.1",

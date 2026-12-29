@@ -43,7 +43,7 @@ function L.load(font)
     local ok, id = pcall(vh.font, font.file)
     if ok and math.type(id) == "integer" then font.id, font.as = id, font end
   end
-  if not font.id then vh.log("Vice Manual: " .. font.file .. " can't be loaded: the menu is in Impact") end
+  if not font.id then vh.log("ViceManual: " .. font.file .. " can't be loaded: the menu is in Impact") end
   return font.as
 end
 

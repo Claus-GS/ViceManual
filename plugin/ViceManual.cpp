@@ -1,4 +1,4 @@
-// ViceManual.asi: the native half of the Vice Manual mod for GTA VI, for ViceHook 0.24.0 or newer.
+// ViceManual.asi: the native half of the ViceManual mod for GTA VI, for ViceHook 0.24.0 or newer.
 // Made from ViceUnleashed.asi 1.6.0 (https://github.com/Claus-GS/ViceUnleashed, MIT licence).
 //
 // The Lua mod (scripts\vice-manual\main.lua) decides everything. This plugin does the two things a Lua mod can't:
@@ -13,7 +13,7 @@
 //                                        on every change. When they stop (the game paused, the mod off or failed),
 //                                        the buttons come back after 0.4 s and the cap after 1 s.
 //   Lua -> plugin  "vmgears:hello"  {} : asks for the next message.
-//   plugin -> Lua  "vmgears:plugin" {"version": 2, "build": "1.0.0", "hooked": bool, 
+//   plugin -> Lua  "vmgears:plugin" {"version": 2, "build": "1.0.1", "hooked": bool, 
 //                  "pad": 0 none yet, 1 Xbox, 2 PlayStation, 3 another, "gradient": bool, "styled": bool: what this
 //                  ViceHook can draw}, asked for, and on a change.
 //   plugin -> Lua  "vmgears:cap_refused" {} : ViceHook couldn't set this car's speed cap.
