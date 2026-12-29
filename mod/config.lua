@@ -1,4 +1,4 @@
--- Vice Manual: starting values. The menu (Delete, or R1 + D-pad up held) changes most of these too, and what you
+-- ViceManual: starting values. The menu (Delete, or R1 + D-pad up held) changes most of these too, and what you
 -- change there is kept on top of this file ("Reset all settings" in the menu goes back to it). Save this file while
 -- the game runs and the mod reloads. Leave a line out to get its default. Speeds are in metres per second (km/h
 -- divided by 3.6), lengths in metres, angles in degrees.
@@ -6,7 +6,7 @@ return {
   mod_on = true,             -- the whole mod: false is the game as it comes (the menu's top switch)
 
   -- ==== STARTING THE ENGINE =========================================================================================
-  -- Cars only. (Vice Wheelie, beside this mod, gives motorbikes a kickstart.)
+  -- Cars only. (ViceWheelie, beside this mod, gives motorbikes a kickstart.)
   ignition = true,           -- the engine really turns off when it stalls, and when you get into a standing car
                              -- (the panel says ENGINE OFF). Turn the left stick half a circle, like a key, to start
                              -- it: it catches in first or second, or with the clutch in. false: as before

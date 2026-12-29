@@ -1,8 +1,8 @@
 # Third-party material
 
-Vice Manual's own code is MIT (`LICENSE`). The release zip holds that code and the menu's two fonts.
+ViceManual's own code is MIT (`LICENSE`). The release zip holds that code and the menu's two fonts.
 Its gears are
-[Vice Shift](https://github.com/Claus-GS/ViceShift)'s, by Claus and MIT. The menu's pictures (`mod/banner*.png`, `mod/icon-*.png`) are its own too.
+[ViceShift](https://github.com/Claus-GS/ViceShift)'s, by Claus and MIT. The menu's pictures (`mod/banner*.png`, `mod/icon-*.png`) are its own too.
 
 The menu's letters are two fonts, unchanged, each with its licence beside it in `mod/` and in the zip:
 

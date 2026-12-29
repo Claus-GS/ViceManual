@@ -7,7 +7,7 @@
 -- there. The line at the foot says what the row under the cursor does. What is set once and left (positions, the finer
 -- numbers) is in config.lua only. panel.lua draws it and has the cursor.
 --
--- In a stage of Vice Rally's (C.locked) it doesn't open: no setting can be changed until the stage is over.
+-- In a stage of ViceRally's (C.locked) it doesn't open: no setting can be changed until the stage is over.
 local C = require("core")
 local SET = require("settings")
 local keys = require("keys")
@@ -340,7 +340,7 @@ end
 
 function M.draw()
   if not C.menuOpen then return end
-  if C.locked then return M.shut() end  -- (a stage of Vice Rally's has begun)
+  if C.locked then return M.shut() end  -- (a stage of ViceRally's has begun)
   if page and page ~= "options" and not cfg.mod_on then page = nil panel.to(1) end
   local still = buttons.waits(C.now)
   local function how()

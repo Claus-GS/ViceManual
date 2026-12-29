@@ -67,7 +67,7 @@ test("on: stopped in first, a shift down is N on the panel, with no gear count a
   w.step(60)
   eq(w.gear(), "N", "it stays")
   ok(not w.label("CLUTCH"), "and it isn't called the clutch")
-  ok(w.logged("Vice Manual: Neutral"), "the log has it")
+  ok(w.logged("ViceManual: Neutral"), "the log has it")
 end)
 
 test("in N the engine revs with the throttle, to the limiter, and the car stays where it is", function()
@@ -416,7 +416,7 @@ test("no Neutral without the plugin (nothing could hold the car), nor with the g
   fake.event("vmgears:gearbox", '{"ok":true,"count":5,"gear":1,"rpm":0.2}')
   w.step(2)
   eq(w.gear(), "1", "the game's own gearbox: first")
-  ok(not w.logged("Vice Manual: Neutral"), "no Neutral")
+  ok(not w.logged("ViceManual: Neutral"), "no Neutral")
   -- the game's gearbox taking over in N (the switch ticked, or the plugin's word that it can come late)
   w = neutral({native_gears = true})
   for _ = 1, 4 do

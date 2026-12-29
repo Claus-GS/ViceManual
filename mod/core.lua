@@ -10,20 +10,20 @@ local keys = require("keys")
 local cfg = SET.cfg
 
 local C = {
-  TAG = "Vice Manual", VERSION = SET.VERSION, PROTOCOL = 2, EV = "vmgears:",
+  TAG = "ViceManual", VERSION = SET.VERSION, PROTOCOL = 2, EV = "vmgears:",
   -- the plugin: nil still asked for, true there, false not there; what it said of itself; does it hide buttons
   plugin = nil, pluginInfo = nil, hooked = false, hellos = 0, helloAt = 0,
   paused = false, faded = false, shy = false, menuOpen = false, viceMenu = false, drew = false,
   nav = nil, navLook = nil, comboSince = nil, arrowHide = 0, sentHide = 0,
   ME = "vice-manual", rival = nil, gearsRest = nil,  -- (beside.lua: who else is there)
   aside = nil,      -- (the cars' half: standing in a shop or a garage)
-  wheelie = false,  -- (beside.lua: a wheelie of Vice Wheelie's or ViceDrag's is up)
+  wheelie = false,  -- (beside.lua: a wheelie of ViceWheelie's or ViceDrag's is up)
   padUsedAt = nil,  -- when the controller was last in the player's hands
   hide = {},        -- by half: the buttons it wants kept from the game in this frame
-  locked = false,   -- (a stage of Vice Rally's has begun, or a recording: nothing works in it but driving)
+  locked = false,   -- (a stage of ViceRally's has begun, or a recording: nothing works in it but driving)
   menuDrain = nil,  -- the menu is shut, but the buttons that worked it are still down
   padKind = nil,    -- which pad it is, from the plugin: 1 Xbox, 2 PlayStation, 3 another
-  staging = false,  -- (a stage of Vice Rally's is on, from the way to its start to the finish)
+  staging = false,  -- (a stage of ViceRally's is on, from the way to its start to the finish)
   drive = nil,      -- the cars' half: the speed cap and the gear, for the plugin
   rev = 0,          -- goes up when a vehicle turns out to be of another kind than was thought
 }
@@ -117,7 +117,7 @@ end
 -- One line at the top of the screen for a few seconds. The mod draws it itself: one of vh.notify's can't be taken
 -- back, and stayed over a pause menu that came while it was up.
 C.NOTE_MS = 4500
-C.noteY = 0.05  -- (lower in a stage of Vice Rally's, whose pace notes are at the top of the screen)
+C.noteY = 0.05  -- (lower in a stage of ViceRally's, whose pace notes are at the top of the screen)
 function C.note(text)
   if not HAS.draw then return vh.notify(text) end
   C.said = {text = text, at = vh.ticks()}
@@ -300,7 +300,7 @@ function C.engine(who, car, on, auto, starter)
   return (pcall(vh.native, C.ENGINE, car, on, not starter, not auto))
 end
 
--- The kick, as the gears see it: Vice Wheelie's, if it is there (beside.lua fills these in).
+-- The kick, as the gears see it: ViceWheelie's, if it is there (beside.lua fills these in).
 function C.kickWaiting() return false end  -- (car) is this bike's engine off until it is kicked over?
 function C.kickAgain() return false end    -- (car, now) a bike stalled: has it to be kicked over again?
 function C.keyWaiting() return false end   -- (car) is this car's engine off until its key is turned?
@@ -686,7 +686,7 @@ local VICE = {["vice-shift"] = true, ["vice-rally"] = true, ["vicedrag"] = true,
   ["vice-manual"] = true}
 C.staysOpen = {}  -- by mod: the name of one whose menu stays open when another opens (beside.lua)
 function C.menuOf(by) return MENUS.open[by] == true end
--- Vice Drift Cam's menu, which says nothing of itself (beside.lua finds out)
+-- ViceDriftCam's menu, which says nothing of itself (beside.lua finds out)
 function C.menuMark(by, open)
   MENUS.open[by] = open or nil
   C.viceMenu = next(MENUS.open) ~= nil
@@ -713,7 +713,7 @@ local function menuHeard(v, open)
 end
 vh.on("menu_opened", function(_, v) menuHeard(v, true) end)
 vh.on("menu_closed", function(_, v) menuHeard(v, false) end)
--- (Vice Rally by itself leaves its "menu_closed" out while it takes another's menu for open; this one it always says)
+-- (ViceRally by itself leaves its "menu_closed" out while it takes another's menu for open; this one it always says)
 vh.on("vicerally:menu", function(_, v)
   if type(v) ~= "table" or v.open ~= false then return end
   MENUS.open["vice-rally"] = nil

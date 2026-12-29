@@ -1,4 +1,4 @@
-# Contributing to Vice Manual
+# Contributing to ViceManual
 
 Test reports, ideas and pull requests are all welcome.
 
@@ -9,7 +9,7 @@ Please include:
 
 - the car or the bike (`ViceHook.log` names each one you get in or on);
 - your runner (VODKA, larp, ...) and its version, your ViceHook version, and your pad;
-- the `Vice Manual` and `ViceManual.asi` lines from `ViceHook.log` in the mods folder;
+- the `ViceManual` lines from `ViceHook.log` in the mods folder;
 - for a camera or a wheelie, a short clip; for a stage, its name and how far in it was.
 
 "It feels twitchy at low speed in this car" is a useful report. Feel is the point.

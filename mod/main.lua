@@ -1,5 +1,5 @@
--- Vice Manual: manual gears and an engine that starts with a key, and nothing else, for GTA VI story mode (MIT
--- licence). The gears are Vice Shift's, without its cameras.
+-- ViceManual: manual gears and an engine that starts with a key, and nothing else, for GTA VI story mode (MIT
+-- licence). The gears are ViceShift's, without its cameras.
 --
 -- How it is put together:
 --   settings.lua  every setting, one table for all of them

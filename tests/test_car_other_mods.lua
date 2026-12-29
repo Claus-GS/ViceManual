@@ -1,6 +1,6 @@
 -- With other mods: whose menu is open (ViceMenu's two events, ViceRally's, and this mod's own), and the bikes and
--- quads, whose engine is Vice Wheelie's kickstart's. His list, Dec 24: six motorbikes and four quads "are missing
--- from its list ... they get car gears"; "Bikes and quads should have the kickstart only"; "Vice Shift's own menu
+-- quads, whose engine is ViceWheelie's kickstart's. His list, Dec 24: six motorbikes and four quads "are missing
+-- from its list ... they get car gears"; "Bikes and quads should have the kickstart only"; "ViceShift's own menu
 -- sends no open or closed event, so other mods can't tell when it is open".
 local H = dofile("tests/support/carsim.lua")
 local ENGINE = "VEHICLE::SET_VEHICLE_ENGINE_ON"

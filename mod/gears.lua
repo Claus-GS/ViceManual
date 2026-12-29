@@ -1,9 +1,9 @@
--- The gears, the key, drifting and the cameras: Vice Shift, on this mod's base (core.lua).
+-- The gears, the key, drifting and the cameras: ViceShift, on this mod's base (core.lua).
 -- https://github.com/Claus-GS/ViceShift (MIT licence)
 --
 -- Cars get all of it. Motorbikes and quads get the gears (manual_bikes) and nothing that is a car's: no key to turn,
 -- no left-foot braking, no handbrake help, no drift score, no in-car view, and the drift camera only if config.lua
--- asks for it. A bike's engine is the kick's (Vice Wheelie's). Bicycles, boats and aircraft are left alone.
+-- asks for it. A bike's engine is the kick's (ViceWheelie's). Bicycles, boats and aircraft are left alone.
 --
 -- How it drives. GTA VI has no known native for its gearbox, so this gearbox is simulated on top of the game's own
 -- automatic one. GTA VI's driving ignores a script's control blocks and any engine power below normal, so the limits
@@ -43,7 +43,7 @@ local S = {
   -- the stall, launch control, a downshift's blip or jolt, the handbrake, and the pushes (engine braking)
   stalled = false, stallSince = nil, crankUntil = nil, launchSince = nil, launchArmed = false, blipUntil = 0,
   launching = false, shock = nil, hbSince = nil, hbHeld = false, kickMs = 400,
-  kicking = false,                 -- a bike whose engine waits for its kick (Vice Wheelie has it)
+  kicking = false,                 -- a bike whose engine waits for its kick (ViceWheelie has it)
   noPush = false, noTwist = false, pushed = nil, twisted = false, heading = nil, turnAvg = 0, turnJump = 0,
   ebAsked = 0, ebGot = 0, ebMs = 0, ebSaid = 0, ebFrom = nil, ebDv = 0, ebDt = 0,
   lfb = false, lfAsked = 0, lfGot = 0, lfMs = 0, lfSaid = 0, lfFrom = nil, lfDv = 0, lfDt = 0,  -- left-foot braking
@@ -2307,7 +2307,7 @@ function HAND.keyOffTick(now, car, pad, busy, speed, throttle, brake)
   HAND.engine(car, false)
   HAND.keySay("the key turned with the car standing: the engine is off (gear %d)", S.gear)
 end
--- Is there a key to turn here? Only in a car: a motorbike or a quad has its kick (Vice Wheelie's), and a vehicle that
+-- Is there a key to turn here? Only in a car: a motorbike or a quad has its kick (ViceWheelie's), and a vehicle that
 -- could be either has neither.
 function HAND.keyed(pad)
   local v = C.vehicle(S.car, C.me)

@@ -6,7 +6,7 @@
 -- neither a change nor a reload clashes with itself.
 local SET = require("settings")
 local cfg = SET.cfg
-local TAG = "Vice Manual"
+local TAG = "ViceManual"
 
 local K = {with = {}, hears = false}  -- hears: a row of the menu waits for a key, which then does nothing else
 local acts, bound, claims = {}, {}, {}

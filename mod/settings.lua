@@ -4,8 +4,8 @@
 -- player changed in the menu (store.json, "menu").
 local M = {}
 
-local TAG = "Vice Manual"
-M.VERSION = "1.0.0"
+local TAG = "ViceManual"
+M.VERSION = "1.0.1"
 
 M.DEFAULTS = {
   -- the whole mod
@@ -31,8 +31,8 @@ M.DEFAULTS = {
   perf_log = false,
 }
 
--- What gears.lua, the same file as Vice Shift's, could do besides: the cameras, the drift score and the spawn point are
--- Vice Shift's, and off in this mod. No settings: neither config.lua nor the menu reaches them.
+-- What gears.lua, the same file as ViceShift's, could do besides: the cameras, the drift score and the spawn point are
+-- ViceShift's, and off in this mod. No settings: neither config.lua nor the menu reaches them.
 M.INNER = {drift_cam = false, cam_swing = 0.9, cam_lag = 5.0, cam_distance = 5.5, cam_follow_road = true,
   cam_height = 1.6, cam_fov = 62.0, cam_reverse = true, put_gun_away = false, drift_cam_bikes = false,
   cam_inside = false, neck_slide = true, neck_slide_amount = 0.5, neck_track = true, neck_track_amount = 0.7,
@@ -148,8 +148,8 @@ local function quick(key, what, other)
       why = "its last button is one of the menu's (pad_menu)"
     end
   end
-  local reset = split("rb+ls")  -- (Vice Rally's, which may run beside this mod)
-  if #reset >= 2 and pairInPair(t, reset) then why = "its buttons are a rally stage's (Vice Rally)" end
+  local reset = split("rb+ls")  -- (ViceRally's, which may run beside this mod)
+  if #reset >= 2 and pairInPair(t, reset) then why = "its buttons are a rally stage's (ViceRally)" end
   if last == cfg.pad_up or last == cfg.pad_down then why = "its last button is a shift button" end
   if other and pairInPair(t, other) then why = "its buttons are the cameras' (pad_view)" end
   if other and last == other.last then why = "its last button is the cameras' (pad_view)" end

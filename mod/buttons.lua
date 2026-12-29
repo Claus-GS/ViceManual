@@ -93,7 +93,7 @@ local function why(key, first, last)
   if cfg.spawn_point and first == "lb" and (last == "up" or last == "down") then
     return "L1 with that arrow is the spawn point's"
   end
-  if SET.pairInPair({first, last}, {"rb", "ls"}) then return "That pair is Vice Rally's" end
+  if SET.pairInPair({first, last}, {"rb", "ls"}) then return "That pair is ViceRally's" end
   -- (the same as settings.lua says of config.lua's: the whole pair, the button pressed of the two quick ones, the
   -- menu's arrow)
   for _, q in ipairs({{"pad_view", cfg.view_combo}, {"pad_toggle", cfg.toggle_combo}, {"pad_menu", cfg.menu_combo}}) do
